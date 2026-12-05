@@ -1,0 +1,1 @@
+GRANT CREATE SEQUENCE TO debate_user;
