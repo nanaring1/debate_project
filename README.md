@@ -5,7 +5,6 @@ import requests  # 뉴스 API에 데이터 요청
 from dotenv import load_dotenv
 from google import genai
 
-# 수정: 기존 TopicDB 대신 Oracle DB 함수 불러오기
 from database import (
     count_today,
     get_topics,
