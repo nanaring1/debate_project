@@ -1,0 +1,55 @@
+
+:root {
+  font-family: "Pretendard", -apple-system,
+    BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+
+  color: #241c35;
+  background: #f6f5fa;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  --purple: #7546dc;
+  --purple-dark: #301950;
+  --purple-light: #f0eaff;
+  --border: #e8e4ef;
+  --muted: #827a91;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #7546dc;
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, p {
+  margin: 0;
+}
+
+button {
+  transition: background 0.2s, border-color 0.2s;
+}
