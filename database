@@ -1,0 +1,151 @@
+import os
+import oracledb
+from dotenv import load_dotenv
+
+load_dotenv(override=True)
+
+
+# 데이터베이스 연결
+def get_connection():
+    return oracledb.connect(
+        user=os.getenv("DB_USER"),
+        password=os.getenv("DB_PASSWORD"),
+        dsn=os.getenv("DB_DSN")
+    )
+
+
+# 1. 닉네임 저장
+def save_user(nickname):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            user_id = cursor.var(oracledb.DB_TYPE_NUMBER)
+
+            cursor.execute("""
+                INSERT INTO users (nickname)
+                VALUES (:nickname)
+                RETURNING user_id INTO :user_id
+            """, nickname=nickname, user_id=user_id)
+
+            conn.commit()
+
+            return int(user_id.getvalue()[0])
+
+
+# 2. 토론방 주제 저장
+def save_topic(title, news_url):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            topic_id = cursor.var(oracledb.DB_TYPE_NUMBER)
+
+            cursor.execute("""
+                INSERT INTO topics (title, news_url)
+                VALUES (:title, :news_url)
+                RETURNING topic_id INTO :topic_id
+            """, title=title, news_url=news_url,
+                 topic_id=topic_id)
+
+            conn.commit()
+
+            return int(topic_id.getvalue()[0])
+
+
+# 3. Gemini API 요약문 저장
+def save_summary(topic_id, summary_text):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            cursor.setinputsizes(
+                summary_text=oracledb.DB_TYPE_CLOB
+            )
+
+            cursor.execute("""
+                INSERT INTO summaries (topic_id, summary_text)
+                VALUES (:topic_id, :summary_text)
+            """, topic_id=topic_id,
+                 summary_text=summary_text)
+
+            conn.commit()
+
+
+# 4. 채팅 내용 저장
+def save_message(user_id, topic_id, message):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            cursor.setinputsizes(
+                message=oracledb.DB_TYPE_CLOB
+            )
+
+            cursor.execute("""
+                INSERT INTO messages (user_id, topic_id, message)
+                VALUES (:user_id, :topic_id, :message)
+            """, user_id=user_id,
+                 topic_id=topic_id,
+                 message=message)
+
+            conn.commit()
+
+# 5. 오늘 생성된 토론 주제 개수 조회
+def count_today():
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT COUNT(*)
+                FROM topics
+                WHERE TRUNC(created_at) = TRUNC(CURRENT_DATE)
+            """)
+
+            return cursor.fetchone()[0]
+
+
+# 6. 과거 토론 주제 목록 조회
+def get_topics():
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            cursor.execute("""
+                SELECT title
+                FROM topics
+            """)
+
+            return [row[0] for row in cursor.fetchall()]
+
+
+# 7. 토론 주제와 Gemini 요약문 동시 저장
+def save_topic_with_summary(title, news_url, summary_text):
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+
+            topic_id = cursor.var(oracledb.DB_TYPE_NUMBER)
+
+            # 토론 주제 저장
+            cursor.execute("""
+                INSERT INTO topics (title, news_url)
+                VALUES (:title, :news_url)
+                RETURNING topic_id INTO :topic_id
+            """, title=title,
+                 news_url=news_url,
+                 topic_id=topic_id)
+
+            # 자동 생성된 토론 주제 ID 가져오기
+            new_topic_id = int(topic_id.getvalue()[0])
+
+            # Gemini 요약문 자료형 설정
+            cursor.setinputsizes(
+                summary_text=oracledb.DB_TYPE_CLOB
+            )
+
+            # 동일한 topic_id로 요약문 저장
+            cursor.execute("""
+                INSERT INTO summaries (topic_id, summary_text)
+                VALUES (:topic_id, :summary_text)
+            """, topic_id=new_topic_id,
+                 summary_text=summary_text)
+
+            # 두 테이블의 데이터 저장 확정
+            conn.commit()
+
+            return new_topic_id
