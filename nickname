@@ -1,0 +1,39 @@
+
+import sqlite3
+
+# 데이터베이스 연결
+conn = sqlite3.connect("users.db")
+cursor = conn.cursor()
+
+# 사용자 정보를 저장할 테이블 생성
+cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        nickname TEXT NOT NULL UNIQUE
+    )
+""")
+conn.commit()
+
+# 닉네임 입력 및 저장
+while True:
+    nickname = input("닉네임을 입력하세요: ").strip()
+
+    if not nickname:
+        print("닉네임을 입력해야 합니다.")
+        continue
+
+    try:
+        cursor.execute(
+            "INSERT INTO users (nickname) VALUES (?)",
+            (nickname,)
+        )
+
+        conn.commit()
+        print(f"{nickname}님, 환영합니다!")
+        break
+
+    except sqlite3.IntegrityError:
+        print("이미 존재하는 닉네임입니다.")
+
+# 데이터베이스 연결 종료
+conn.close()
