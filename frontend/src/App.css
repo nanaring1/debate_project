@@ -624,3 +624,538 @@
   scrollbar-width: thin;
   scrollbar-color: #d3c4ef transparent;
 }
+
+
+/* 닉네임 설정 팝업 */
+
+.nickname-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(30, 20, 50, 0.55);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.nickname-modal {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  color: #302044;
+  padding: 32px;
+  border-radius: 24px;
+  box-shadow: 0 15px 60px rgba(0, 0, 0, 0.18);
+}
+
+.nickname-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  background: #f0eaff;
+  color: #7546dc;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nickname-modal h2 {
+  font-size: 22px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.nickname-description {
+  font-size: 14px;
+  text-align: center;
+  color: #756b85;
+  margin-bottom: 28px;
+}
+
+.nickname-modal label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.nickname-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.nickname-input-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #ded7e9;
+  border-radius: 10px;
+  background: white;
+  color: #302044;
+  font-size: 15px;
+  outline: none;
+}
+
+.nickname-input-row input:focus {
+  border-color: #7546dc;
+}
+
+.random-nickname-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 14px;
+  border: 1px solid #ded7e9;
+  border-radius: 10px;
+  background: #f6f3fc;
+  color: #7546dc;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.nickname-length {
+  text-align: right;
+  color: #92899e;
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+.nickname-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  margin: 20px 0;
+  background: #f6f3fc;
+  border-radius: 10px;
+  color: #75618f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.nickname-notice svg {
+  flex-shrink: 0;
+  color: #7546dc;
+}
+
+.nickname-submit {
+  width: 100%;
+  padding: 15px;
+  background: #7546dc;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nickname-submit:hover:not(:disabled) {
+  background: #6335c5;
+}
+
+.nickname-submit:disabled {
+  background: #bdb4d0;
+  cursor: not-allowed;
+}
+
+/* 닉네임 등록 오류 */
+.nickname-error {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: #be123c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* 등록 진행 중 버튼 */
+.nickname-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.random-nickname-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   토론 시간 및 최종 입장 관리
+================================= */
+
+.debate-time-box {
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  background: #f5f3ff;
+  border: 1px solid #e9e0ff;
+}
+
+.debate-time-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.debate-phase {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.debate-phase.waiting {
+  background: #e5e7eb;
+  color: #4b5563;
+}
+
+.debate-phase.active {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.debate-phase.closed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.debate-countdown {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #7c3aed;
+  font-variant-numeric: tabular-nums;
+}
+
+.debate-time-description {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 10px 0 0;
+}
+
+
+/* 최초 입장 */
+
+.position-help {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 6px 0 12px;
+}
+
+.position-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.my-position-box {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.my-position-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+
+/* 최종 입장 선택 */
+
+.final-position-box {
+  background: #f8f7ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 12px;
+  padding: 18px;
+  margin-top: 16px;
+}
+
+.final-position-box h3 {
+  font-size: 16px;
+  color: #5b21b6;
+  margin: 0 0 8px;
+}
+
+.final-position-box p {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 14px;
+}
+
+.final-confirm-button {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  margin-top: 14px;
+  border: none;
+  border-radius: 8px;
+  background: #7c3aed;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.final-confirm-button:hover:not(:disabled) {
+  background: #6d28d9;
+}
+
+.final-confirm-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.final-warning {
+  display: block;
+  color: #9f1239;
+  font-size: 11px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+
+/* 최종 확정 결과 */
+
+.final-result-box {
+  padding: 18px;
+  margin-top: 16px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+}
+
+.final-result-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803d;
+  font-size: 14px;
+}
+
+.position-transition {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 0;
+}
+
+.position-transition .position-tag {
+  font-size: 15px;
+  padding: 7px 18px;
+}
+
+.final-result-box p {
+  font-size: 12px;
+  color: #4b5563;
+  margin: 0;
+  line-height: 1.6;
+}
+
+
+/* 토론 종료 */
+
+.debate-closed-notice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f3f4f6;
+  color: #6b7280;
+  padding: 14px;
+  margin-top: 14px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+
+/* 최초 입장 통계 */
+
+.vote-legend.two-positions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.position-summary-notice {
+  border-top: 1px solid #e5e7eb;
+  margin-top: 16px;
+  padding-top: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6b7280;
+}
+
+
+/* 오류 메시지 */
+
+.debate-action-error {
+  padding: 10px;
+  background: #fff1f2;
+  border-radius: 8px;
+  color: #be123c;
+  font-size: 12px;
+}
+
+.chat-input input:disabled {
+  background: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   토론 결과 통계
+========================= */
+
+.debate-results {
+  margin-top: 28px;
+  padding: 24px;
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.result-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e9e5f3;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.result-card h3 {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+
+.result-participants {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #6b7280;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.result-vote {
+  margin: 18px 0;
+}
+
+.result-vote strong {
+  font-size: 13px;
+}
+
+.result-vote-bar {
+  display: flex;
+  height: 12px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.result-vote-bar .agree-bar {
+  background: #3b82f6;
+}
+
+.result-vote-bar .disagree-bar {
+  background: #ef4444;
+}
+
+.result-vote-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.result-transitions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.result-transitions > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: #f8f7fc;
+  border-radius: 8px;
+  padding: 12px 6px;
+  font-size: 12px;
+}
+
+.result-transitions strong {
+  width: 100%;
+  text-align: center;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.result-change-rate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 10px;
+  border-radius: 12px;
+  background: #f5f3ff;
+  color: #6d28d9;
+}
+
+.result-change-rate strong {
+  font-size: 32px;
+}
+
+.result-change-rate small {
+  color: #6b7280;
+  font-size: 11px;
+  text-align: center;
+}
+
+.result-auto-notice {
+  font-size: 12px;
+  color: #6b7280;
+  text-align: center;
+  margin-top: 15px;
+}
+
+.result-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+.result-empty p {
+  color: #6b7280;
+}
+
+@media (max-width: 1000px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}

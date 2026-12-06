@@ -1,5 +1,5 @@
 
-import { FileText } from "lucide-react";
+import { FileText, ExternalLink } from "lucide-react";
 import type { Topic } from "../types/debate";
 
 interface ArticlePanelProps {
@@ -9,11 +9,17 @@ interface ArticlePanelProps {
 export default function ArticlePanel({
   topic,
 }: ArticlePanelProps) {
+
+  const validSource = /^https?:\/\//i.test(
+    topic.source_url || ""
+  );
+
   return (
     <section className="panel article-panel">
+
       <div className="panel-heading">
         <FileText size={20} />
-        <h2>기사 요약</h2>
+        <h2>관련 뉴스 기사</h2>
       </div>
 
       <span className="category">
@@ -22,20 +28,26 @@ export default function ArticlePanel({
 
       <h3>{topic.article_title}</h3>
 
-      <p className="article-summary">
-        {topic.summary}
+      <p className="article-source">
+        출처: {topic.source_name || "뉴스 제공처"}
       </p>
 
-      <div className="issues">
-        <h4>핵심 쟁점</h4>
+      <p className="article-summary">
+        {topic.description}
+      </p>
 
-        {topic.issues.map((issue, index) => (
-          <div className="issue-item" key={index}>
-            <span>{index + 1}</span>
-            <p>{issue}</p>
-          </div>
-        ))}
-      </div>
+      {validSource && (
+        <a
+          href={topic.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="article-link"
+        >
+          기사 원문 읽기
+          <ExternalLink size={15} />
+        </a>
+      )}
+
     </section>
   );
 }
